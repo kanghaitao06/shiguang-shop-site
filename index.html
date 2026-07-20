@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拾光集 · 生活选物</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#151411; --paper:#f5f0e7; --clay:#c65a35; --olive:#7b8650; --sand:#d7c6af; --line:rgba(21,20,17,.18); }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font-family:Manrope,sans-serif; } button { font:inherit; cursor:pointer; }
+    .shell { max-width:1440px; margin:auto; padding:0 4.5vw 72px; overflow:hidden; }
+    nav { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { font:600 34px/1 "Cormorant Garamond",serif; letter-spacing:.04em; } .brand small { display:block; font:600 9px/1.5 Manrope,sans-serif; letter-spacing:.28em; margin-top:2px; }
+    .navlinks { display:flex; gap:28px; font-size:12px; letter-spacing:.1em; } .navlinks a { color:inherit; text-decoration:none; }
+    .cart { border:1px solid var(--ink); background:transparent; padding:11px 15px; font-size:12px; letter-spacing:.06em; } .cart b { color:var(--clay); }
+    .hero { display:grid; grid-template-columns:1.02fr .98fr; min-height:590px; border-bottom:1px solid var(--line); position:relative; }
+    .hero-copy { padding:92px 4vw 66px 0; position:relative; z-index:2; } .eyebrow { color:var(--clay); font-size:11px; font-weight:700; letter-spacing:.22em; }
+    h1 { font:600 clamp(58px,7vw,104px)/.82 "Cormorant Garamond",serif; margin:22px 0 30px; letter-spacing:-.055em; } h1 i { font-style:italic; color:var(--clay); }
+    .intro { max-width:370px; font-size:14px; line-height:1.9; color:#4a4740; } .cta { margin-top:30px; background:var(--ink); color:var(--paper); border:0; padding:15px 23px; font-size:12px; letter-spacing:.12em; }
+    .hero-art { margin:42px 0 42px 2vw; position:relative; background:#d8c9b3; min-height:470px; transform:rotate(2.2deg); overflow:hidden; } .hero-art img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; filter:saturate(.72) contrast(1.06); }
+    .hero-note { position:absolute; z-index:2; bottom:25px; left:-32px; background:var(--clay); color:white; padding:20px 22px; width:190px; transform:rotate(-5deg); font:600 21px/1.1 "Cormorant Garamond",serif; }
+    .hero-stamp { position:absolute; top:70px; right:-34px; border:1px solid var(--ink); border-radius:50%; width:103px; height:103px; display:grid; place-items:center; background:var(--paper); text-align:center; font-size:10px; line-height:1.3; transform:rotate(12deg); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; padding:72px 0 28px; } h2 { font:600 48px/1 "Cormorant Garamond",serif; margin:0; letter-spacing:-.03em; }.filters { display:flex; gap:8px; flex-wrap:wrap; } .filters button { background:transparent; border:1px solid var(--line); padding:8px 12px; font-size:11px; color:var(--ink); }.filters button.active { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; } .product:nth-child(2) { margin-top:46px; } .product:nth-child(4) { margin-top:28px; }.product { animation:rise .55s ease both; }.photo { aspect-ratio: .82; position:relative; overflow:hidden; background:#e5dccd; }.photo img { width:100%; height:100%; object-fit:cover; transition:.45s transform; }.product:hover img { transform:scale(1.05); }.tag { position:absolute; top:12px; left:12px; background:var(--paper); padding:6px 8px; font-size:9px; letter-spacing:.12em; }.info { padding:13px 1px; display:flex; justify-content:space-between; gap:8px; }.info h3 { margin:0 0 5px; font-size:13px; font-weight:600; }.info p,.price { margin:0; font-size:11px; color:#6a655c; }.price { color:var(--clay); font-weight:700; white-space:nowrap; }.add { width:100%; border:1px solid var(--ink); background:transparent; padding:10px; font-size:10px; letter-spacing:.13em; opacity:0; transform:translateY(-6px); transition:.2s; }.product:hover .add { opacity:1; transform:none; }
+    .manifesto { margin-top:105px; display:grid; grid-template-columns:1.4fr .6fr; background:var(--olive); color:#f4eee4; padding:52px; align-items:end; }.manifesto h2 { font-size:60px; max-width:640px; }.manifesto p { font-size:13px; line-height:1.8; margin:0; }
+    .toast { position:fixed; right:24px; bottom:24px; background:var(--ink); color:var(--paper); padding:14px 18px; font-size:12px; transform:translateY(100px); transition:.3s; }.toast.show { transform:none; } @keyframes rise { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
+    @media(max-width:800px) { .shell{padding:0 22px 45px}.navlinks{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:65px 0 20px}.hero-art{min-height:350px;margin:20px 14px 35px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product:nth-child(2),.product:nth-child(4){margin-top:22px}.section-head{display:block;padding-top:55px}.filters{margin-top:20px}.manifesto{grid-template-columns:1fr;padding:32px}.manifesto h2{font-size:44px;margin-bottom:28px}h1{font-size:68px}.add{opacity:1;transform:none} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav><div class="brand">拾光集<small>OBJECTS FOR EVERYDAY RITUALS</small></div><div class="navlinks"><a href="#shop">本周选物</a><a href="#story">我们的主张</a><a href="#">送礼指南</a></div><button class="cart" id="cart">购物袋 <b>0</b></button></nav>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">ISSUE 07 · SUMMER OBJECTS</div><h1>把日常<br>过成一场<i>小小仪式</i></h1><p class="intro">一只触感温润的杯子、一盏恰好的灯、一条能久用的毛巾。我们搜罗耐看、耐用，也值得慢慢相处的生活器物。</p><button class="cta" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">开始挑选 →</button></div><div class="hero-art"><img alt="陶器与花" src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1100&q=85"><div class="hero-note">美好物件<br>不必等到<br>特别的日子</div><div class="hero-stamp">CURATED<br>WITH<br>CARE</div></div></section>
+    <section id="shop"><div class="section-head"><div><div class="eyebrow">THE EDIT</div><h2>本周新到</h2></div><div class="filters"><button class="active" data-filter="all">全部</button><button data-filter="home">居家</button><button data-filter="table">餐桌</button><button data-filter="wear">随身</button></div></div>
+      <div class="products" id="products">
+        <article class="product" data-cat="table"><div class="photo"><img alt="玻璃杯" src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=80"><span class="tag">新到</span></div><div class="info"><div><h3>晨雾高脚杯</h3><p>手工玻璃 · 300ml</p></div><span class="price">¥128</span></div><button class="add" data-name="晨雾高脚杯">加入购物袋</button></article>
+        <article class="product" data-cat="home"><div class="photo"><img alt="亚麻靠垫" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"><span class="tag">限量</span></div><div class="info"><div><h3>丘陵亚麻靠垫</h3><p>法国亚麻 · 45×45cm</p></div><span class="price">¥268</span></div><button class="add" data-name="丘陵亚麻靠垫">加入购物袋</button></article>
+        <article class="product" data-cat="table"><div class="photo"><img alt="陶瓷盘" src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=700&q=80"></div><div class="info"><div><h3>褐土餐盘</h3><p>粗陶 · 26cm</p></div><span class="price">¥188</span></div><button class="add" data-name="褐土餐盘">加入购物袋</button></article>
+        <article class="product" data-cat="wear"><div class="photo"><img alt="帆布包" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"><span class="tag">人气</span></div><div class="info"><div><h3>野餐帆布袋</h3><p>厚帆布 · 橄榄绿</p></div><span class="price">¥158</span></div><button class="add" data-name="野餐帆布袋">加入购物袋</button></article>
+      </div>
+    </section><section class="manifesto" id="story"><h2>留住物件的质感，也留住自己的时间。</h2><p>我们偏爱那些随使用而变得更有味道的东西。每一件选物都来自小型工坊或独立设计品牌，等待进入你的生活。</p></section>
+  </main><div class="toast" id="toast"></div>
+  <script>
+    let count=0; const cart=document.querySelector('#cart b'), toast=document.querySelector('#toast');
+    document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{count++;cart.textContent=count;toast.textContent=`已将「${b.dataset.name}」加入购物袋`;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});
+    document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=(b.dataset.filter==='all'||p.dataset.cat===b.dataset.filter)?'block':'none')});
+  </script>
+</body></html>
